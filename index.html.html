@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echoes of the canal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .audio-player {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .audio-player:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .audio-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        .play-icon, .pause-icon {
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+
+        .play-icon {
+            border-width: 10px 0 10px 16px;
+            border-color: transparent transparent transparent white;
+            margin-left: 3px;
+        }
+
+        .pause-icon {
+            width: 16px;
+            height: 20px;
+            position: relative;
+        }
+
+        .pause-icon::before,
+        .pause-icon::after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 20px;
+            background: white;
+        }
+
+        .pause-icon::before {
+            left: 0;
+        }
+
+        .pause-icon::after {
+            right: 0;
+        }
+
+        .progress-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .audio-player {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 Echoes of the canal</h1>
+        
+        <div class="audio-player">
+            <div class="audio-title">Wind</div>
+            <div class="controls">
+                <button class="play-btn" onclick="togglePlay(0)">
+                    <div class="play-icon" id="icon-0"></div>
+                </button>
+                <div class="progress-container">
+                    <div class="progress-bar" onclick="seek(event, 0)">
+                        <div class="progress" id="progress-0"></div>
+                    </div>
+                    <div class="time-display">
+                        <span id="current-0">0:00</span>
+                        <span id="duration-0">0:00</span>
+                    </div>
+                </div>
+            </div>
+            <audio id="audio-0" src="wind.mp3"></audio>
+        </div>
+
+        <div class="audio-player">
+            <div class="audio-title">Light rail and airplane</div>
+            <div class="controls">
+                <button class="play-btn" onclick="togglePlay(1)">
+                    <div class="play-icon" id="icon-1"></div>
+                </button>
+                <div class="progress-container">
+                    <div class="progress-bar" onclick="seek(event, 1)">
+                        <div class="progress" id="progress-1"></div>
+                    </div>
+                    <div class="time-display">
+                        <span id="current-1">0:00</span>
+                        <span id="duration-1">0:00</span>
+                    </div>
+                </div>
+            </div>
+            <audio id="audio-1" src="Light rail and airplane.mp3"></audio>
+        </div>
+
+        <div class="audio-player">
+            <div class="audio-title">Water_rush</div>
+            <div class="controls">
+                <button class="play-btn" onclick="togglePlay(2)">
+                    <div class="play-icon" id="icon-2"></div>
+                </button>
+                <div class="progress-container">
+                    <div class="progress-bar" onclick="seek(event, 2)">
+                        <div class="progress" id="progress-2"></div>
+                    </div>
+                    <div class="time-display">
+                        <span id="current-2">0:00</span>
+                        <span id="duration-2">0:00</span>
+                    </div>
+                </div>
+            </div>
+            <audio id="audio-2" src="water_rush.mp3"></audio>
+        </div>
+    </div>
+
+    <script>
+        const audios = [
+            document.getElementById('audio-0'),
+            document.getElementById('audio-1'),
+            document.getElementById('audio-2')
+        ];
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function togglePlay(index) {
+            const audio = audios[index];
+            const icon = document.getElementById(`icon-${index}`);
+            
+            // Pause all other audios
+            audios.forEach((a, i) => {
+                if (i !== index && !a.paused) {
+                    a.pause();
+                    document.getElementById(`icon-${i}`).className = 'play-icon';
+                }
+            });
+
+            if (audio.paused) {
+                audio.play();
+                icon.className = 'pause-icon';
+            } else {
+                audio.pause();
+                icon.className = 'play-icon';
+            }
+        }
+
+        function seek(event, index) {
+            const audio = audios[index];
+            const progressBar = event.currentTarget;
+            const clickX = event.offsetX;
+            const width = progressBar.offsetWidth;
+            const percentage = clickX / width;
+            audio.currentTime = percentage * audio.duration;
+        }
+
+        audios.forEach((audio, index) => {
+            audio.addEventListener('loadedmetadata', () => {
+                document.getElementById(`duration-${index}`).textContent = formatTime(audio.duration);
+            });
+
+            audio.addEventListener('timeupdate', () => {
+                const progress = (audio.currentTime / audio.duration) * 100;
+                document.getElementById(`progress-${index}`).style.width = progress + '%';
+                document.getElementById(`current-${index}`).textContent = formatTime(audio.currentTime);
+            });
+
+            audio.addEventListener('ended', () => {
+                document.getElementById(`icon-${index}`).className = 'play-icon';
+                document.getElementById(`progress-${index}`).style.width = '0%';
+                audio.currentTime = 0;
+            });
+        });
+    </script>
+</body>
+</html>
